@@ -175,10 +175,6 @@ function Certificates() {
                             <small>IMAGE WILL BE ADDED</small>
                           </div>
                         )}
-
-                        <span className="preview-label">
-                          DOCUMENT / {certificate.number}
-                        </span>
                       </div>
 
                       {/* DETAILS */}
