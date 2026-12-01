@@ -1,0 +1,107 @@
+/* Hide default cursor on desktop */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    cursor: none;
+  }
+
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10000;
+    pointer-events: none;
+    border-radius: 50%;
+    will-change: transform;
+  }
+
+  /* Outer ring */
+  .custom-cursor-ring {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-left: -19px;
+    margin-top: -19px;
+
+    transition:
+      width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s ease;
+  }
+
+  .cursor-ring-inner {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(111, 91, 230, 0.8);
+    border-radius: 50%;
+    background: rgba(111, 91, 230, 0.045);
+    backdrop-filter: blur(2px);
+
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  /* Center dot */
+  .custom-cursor-dot {
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    margin-top: -2.5px;
+
+    background: #725ce8;
+    box-shadow: 0 0 12px rgba(114, 92, 232, 0.5);
+
+    transition:
+      width 0.25s ease,
+      height 0.25s ease,
+      opacity 0.3s ease;
+  }
+
+  /* Hover effect */
+  .custom-cursor-ring.cursor-hover {
+    width: 58px;
+    height: 58px;
+    margin-left: -29px;
+    margin-top: -29px;
+  }
+
+  .custom-cursor-ring.cursor-hover .cursor-ring-inner {
+    background: rgba(111, 91, 230, 0.12);
+    border-color: #725ce8;
+  }
+
+  .custom-cursor-dot.cursor-hidden,
+  .custom-cursor-ring.cursor-hidden {
+    opacity: 0;
+  }
+}
+
+/* Mobile: use normal cursor */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-ring,
+  .custom-cursor-dot,
+  .cursor-ring-inner {
+    transition: none !important;
+  }
+}
