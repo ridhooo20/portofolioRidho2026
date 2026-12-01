@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import sapa from "../assets/images/sapa.png";
 import ilkomnews from "../assets/images/ilkomnews.png";
 import arka from "../assets/images/arka.png";
+import spark from "../assets/images/spark.jpeg";
+import simag from "../assets/images/simag.jpeg";
+import cyber from "../assets/images/cyber.jpeg";
 
 import "./Projects.css";
 
@@ -49,7 +52,38 @@ const projects = [
     description:
       "A digital platform designed to provide information and guidance for new students.",
     technologies: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    image: spark,
     style: "spark",
+  },
+  {
+    number: "05",
+    name: "SIMAG",
+    subtitle:
+      "Website Internship Information System at PT Sumbagselenergi Sakti Pewali",
+    category: "WEB DEVELOPMENT",
+    description:
+      "An integrated digital platform designed to simplify and modernize the entire management process for internship programs within a company.",
+    technologies: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    image: simag,
+    style: "simag",
+  },
+  {
+    number: "06",
+    name: "Cybersecurity Incident Response Consultant",
+    subtitle:
+      "Mitigated a data breach, patched critical vulnerabilities, and restored compromised systems.",
+    category: "CYBER SECURITY",
+    description:
+      "Investigated a data breach, patched security vulnerabilities, and restored compromised systems for a private enterprise.",
+    technologies: [
+      "Incident Analysis",
+      "Critical Thinking",
+      "Problem Solving",
+      "Mikrotik (Winbox)",
+      "NAS",
+    ],
+    image: cyber,
+    style: "cyber",
   },
 ];
 
@@ -165,7 +199,7 @@ function Projects() {
                   )}
 
                   <span className="project-cover-number">
-                    {project.number} / 04
+                    {project.number} / 06
                   </span>
 
                   <span className="project-cover-label">
