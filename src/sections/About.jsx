@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./About.css";
-import profileImage from "../assets/images/profile.jpg";
+import profileImage from "../assets/images/profile.JPG";
 
 function SplitText({ children, className = "" }) {
   return (
